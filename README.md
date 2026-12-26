@@ -1,48 +1,31 @@
 # Portfolio
 
-[![Live site](https://img.shields.io/badge/live-view-0e5a6b?style=flat-square)](https://ahnafmohsieu.github.io/Portfolio/) [![License](https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey?style=flat-square)](LICENSE)
+[![Live site](https://img.shields.io/badge/live-view-0E5A6B?style=flat-square)](https://ahnafmohsieu.github.io/Portfolio/) [![License](https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey?style=flat-square)](LICENSE)
 
-> ← [All projects](https://ahnafmohsieu.github.io/Portfolio/hub/)
+Single-page portfolio for Md. Mahin Ahmed — BBA in Finance & FinTech (United International University, Dhaka). Lists shipped apps, static archives of three WordPress storefronts, five unpublished research manuscripts, and ten finance and business deliverables.
 
-Single-page portfolio for Md. Mahin Ahmed — WordPress e-commerce builds,
-offline-first browser apps, and research manuscripts.
+Live site: https://ahnafmohsieu.github.io/Portfolio/
 
 <p align="center">
   <a href="https://ahnafmohsieu.github.io/Portfolio/">
-    <img src="docs/screenshots/desktop.png" alt="Portfolio page listing web builds, apps, and research" width="100%">
+    <img src="docs/screenshots/desktop.png" alt="Portfolio desktop view" width="100%">
   </a>
 </p>
 
 <details>
   <summary>Mobile view</summary>
   <p align="center">
-    <img src="docs/screenshots/mobile.png" alt="Portfolio on mobile" width="320">
+    <img src="docs/screenshots/mobile.png" alt="Portfolio mobile view" width="320">
   </p>
 </details>
 
-Live site: https://ahnafmohsieu.github.io/Portfolio/
+## Included pages
 
-## Curriculum Vitae
+- `/` — main portfolio (`index.html`, `styles.css`, `script.js`)
+- `/cv/` — viewer switching between General and Banking CV PDFs (`cv/`)
+- `/hub/` — compact project directory (`hub/`)
 
-Two editions — general and banking — live in `cv/`, next to a small viewer at
-`cv/index.html` that tabs between them and links to the raw PDFs. No build step.
-The CV is part of this repository rather than a separate project.
-
-## Project hub
-
-The account-root landing page is preserved in `hub/` (`index.html` and
-`styles.css`), served at `/Portfolio/hub/`. The former profile README text is
-kept in `docs/profile-readme.md`. Both are plain static files.
-
-## Editing
-
-Everything a visitor reads lives in `index.html`, written by hand. To change a
-work entry, edit its `<li class="work__row">` block; `data-cat` must stay one of
-`web`, `app`, `tool`, `research`. To add a paper, copy the PDF into
-`assets/papers/` and add a matching `<article class="paper">` block.
-
-Design tokens (colors, fonts, widths) are the custom properties at the top of
-`styles.css`. No build step, no dependencies.
+All three pages share the same Petrol & Paper palette (`#F4F6F8`, `#FFFFFF`, `#14202B`, `#0E5A6B`) and `IBM Plex` typography.
 
 ## Tests
 
@@ -50,25 +33,18 @@ Design tokens (colors, fonts, widths) are the custom properties at the top of
 node --test tests/site.test.js
 ```
 
-The suite checks page structure, that no inline handlers crept in, that the copy
-never calls a manuscript "published", and that every local link and asset exists
-on disk.
+Checks semantic landmarks, design tokens, no inline event handlers, exact local links and assets (images, PDFs, XLSX, CV editions), non-blank `og.png`, valid JavaScript, and that manuscripts are never labeled published or peer-reviewed.
 
 ## Deployment
 
-Served by GitHub Pages from `main` / `/ (root)`. Pushing to `main` republishes
-the site; no build step runs.
+Served by GitHub Pages from `main` / `/ (root)`. No build step or dependencies.
 
 ## Known limitations
 
-- The three WordPress storefronts are published as static archives under
-  [Websites](https://ahnafmohsieu.github.io/Websites/), captured from the
-  running installs. Every page, product, and image is browsable; cart and
-  checkout cannot work because static hosting cannot run PHP or MySQL.
-- The four papers are manuscripts prepared for submission, not published work.
-
+- The three WordPress storefronts are static captures hosted under [Websites](https://ahnafmohsieu.github.io/Websites/). Browsing works; PHP/MySQL actions (cart, checkout, account) are intercepted client-side.
+- The five research PDFs are working manuscripts prepared for submission, not published articles.
+- `Sundarban Honey Co.` (`report-10`) is an unmodified earlier business plan kept separately under the `Earlier` filter.
 
 ## License
 
-All rights reserved. See [LICENSE](LICENSE). The code and content are published
-for viewing and evaluation only.
+All rights reserved. See [LICENSE](LICENSE).

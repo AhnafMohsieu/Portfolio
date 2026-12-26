@@ -10,12 +10,12 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --field: #edf0f4;
-    --sheet: #ffffff;
-    --ink: #14202b;
-    --muted: #5a6673;
-    --accent: #0e5a6b;
-    --hairline: #d6dbe2;
+    --field: #F4F6F8;
+    --sheet: #FFFFFF;
+    --ink: #14202B;
+    --muted: #4F5D6B;
+    --accent: #0E5A6B;
+    --hairline: #D5DCE3;
     --display: "IBM Plex Serif", Georgia, "Times New Roman", serif;
     --body: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
     --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
@@ -162,12 +162,22 @@
 
   .pane[hidden] { display: none; }
 
-  .pane embed {
+  .pane object {
     display: block;
     width: 100%;
     height: clamp(520px, 78vh, 1000px);
     border: 0;
     background: var(--sheet);
+  }
+
+  .pdf-fallback {
+    padding: 56px 24px;
+    text-align: center;
+    color: var(--muted);
+  }
+
+  .pdf-fallback p {
+    margin: 0 0 18px;
   }
 
   .sheetmeta {
@@ -209,7 +219,7 @@
     .wrap { padding-top: 28px; }
     .masthead { align-items: flex-start; }
     .tab { padding-left: 14px; padding-right: 14px; }
-    .pane embed { height: 68vh; min-height: 420px; }
+    .pane object { height: 68vh; min-height: 420px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -221,7 +231,7 @@
   <main class="wrap">
     <header class="masthead">
       <div>
-        <p class="eyebrow">Curriculum Vitae &middot; 2026</p>
+        <p class="eyebrow"><a href="../" style="color:inherit;text-decoration:none">&larr; Portfolio</a> &middot; Curriculum Vitae &middot; 2026</p>
         <h1>Md. Mahin Ahmed</h1>
         <p class="subtitle">BBA in Finance &amp; FinTech, United International University &mdash; two editions of the same record: one general, one built for banking roles.</p>
       </div>
@@ -238,12 +248,22 @@
 
     <section class="sheet">
       <div class="pane" id="pane-general">
-        <embed type="application/pdf" src="Mahin_Ahmed_General_CV.pdf#view=FitH"
-               aria-label="General CV PDF viewer">
+        <object type="application/pdf" data="Mahin_Ahmed_General_CV.pdf#view=FitH"
+                aria-label="General CV PDF viewer">
+          <div class="pdf-fallback">
+            <p>Inline PDF preview is unavailable in this browser.</p>
+            <p><a class="btn" href="Mahin_Ahmed_General_CV.pdf" target="_blank" rel="noopener">Open General CV (PDF)</a></p>
+          </div>
+        </object>
       </div>
       <div class="pane" id="pane-banking" hidden>
-        <embed type="application/pdf" data-src="Mahin_Ahmed_Banking_CV.pdf#view=FitH"
-               aria-label="Banking CV PDF viewer">
+        <object type="application/pdf" data-src="Mahin_Ahmed_Banking_CV.pdf#view=FitH"
+                aria-label="Banking CV PDF viewer">
+          <div class="pdf-fallback">
+            <p>Inline PDF preview is unavailable in this browser.</p>
+            <p><a class="btn" href="Mahin_Ahmed_Banking_CV.pdf" target="_blank" rel="noopener">Open Banking CV (PDF)</a></p>
+          </div>
+        </object>
       </div>
 
       <div class="sheetmeta">
@@ -292,10 +312,10 @@
           var pane = document.getElementById("pane-" + key);
           var isOn = key === id;
           pane.hidden = !isOn;
-          var embed = pane.querySelector("embed");
-          if (isOn && embed.dataset.src) {
-            embed.src = embed.dataset.src;
-            delete embed.dataset.src;
+          var obj = pane.querySelector("object");
+          if (isOn && obj.dataset.src) {
+            obj.data = obj.dataset.src;
+            delete obj.dataset.src;
           }
         });
 
