@@ -2,7 +2,7 @@ name: Test Suite & Live Endpoint Healthcheck
 
 on:
   push:
-    branches: [ main, 'feat/*' ]
+    branches: [ main, 'feat/*', 'fix/*', 'docs/*', 'chore/*' ]
   pull_request:
     branches: [ main ]
   schedule:
@@ -10,9 +10,18 @@ on:
     - cron: '0 0 * * 1'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  verify:
+  test:
+    name: Local portfolio tests
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -22,27 +31,100 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Run local portfolio test suite
+      - name: Run portfolio test suite
         run: node --test tests/site.test.js
 
-      - name: Ping live GitHub Pages endpoints
+  healthcheck:
+    name: Live GitHub Pages healthcheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: test
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    steps:
+      - name: Check Portfolio live endpoints, assets, and custom 404
         run: |
+          set -euo pipefail
+
+          check_text() {
+            local url="$1"
+            local needle="$2"
+            local tmp
+            tmp=$(mktemp)
+            local code="000"
+            for attempt in $(seq 1 12); do
+              code=$(curl -sS -L --max-time 20 -o "$tmp" -w "%{http_code}" "$url" || echo "000")
+              if [ "$code" = "200" ] && grep -Fq "$needle" "$tmp"; then
+                echo "GET $url -> HTTP $code (attempt $attempt)"
+                rm -f "$tmp"
+                return 0
+              fi
+              echo "GET $url -> HTTP $code (attempt $attempt/12, waiting for deploy/marker...)"
+              sleep 10
+            done
+            rm -f "$tmp"
+            echo "Error: $url failed check (HTTP $code, expected 200 with marker: $needle)"
+            exit 1
+          }
+
+          check_asset() {
+            local url="$1"
+            local min_bytes="$2"
+            local size_code
+            size_code=$(curl -sS -L --max-time 20 --retry 4 --retry-delay 5 --retry-all-errors -o /dev/null -w "%{http_code} %{size_download}" "$url")
+            local code size
+            read -r code size <<< "$size_code"
+            echo "GET $url -> HTTP $code (${size} B)"
+            if [ "$code" != "200" ] || [ "$size" -lt "$min_bytes" ]; then
+              echo "Error: $url failed (HTTP $code, ${size} B < ${min_bytes} B)"
+              exit 1
+            fi
+          }
+
+          check_text "https://ahnafmohsieu.github.io/Portfolio/" "Md. Mahin Ahmed"
+          check_text "https://ahnafmohsieu.github.io/Portfolio/cv/" "General CV"
+          check_text "https://ahnafmohsieu.github.io/Portfolio/hub/" "Project Hub"
+          check_text "https://ahnafmohsieu.github.io/Portfolio/robots.txt" "Sitemap:"
+          check_text "https://ahnafmohsieu.github.io/Portfolio/sitemap.xml" "https://ahnafmohsieu.github.io/Portfolio/cv/"
+
+          check_asset "https://ahnafmohsieu.github.io/Portfolio/assets/og.png" 15000
+          check_asset "https://ahnafmohsieu.github.io/Portfolio/assets/favicon.svg" 100
+          check_asset "https://ahnafmohsieu.github.io/Portfolio/cv/Mahin_Ahmed_General_CV.pdf" 10000
+          check_asset "https://ahnafmohsieu.github.io/Portfolio/cv/Mahin_Ahmed_Banking_CV.pdf" 10000
+          check_asset "https://ahnafmohsieu.github.io/Portfolio/assets/papers/paper-1-chunking-rag.pdf" 100000
+          check_asset "https://ahnafmohsieu.github.io/Portfolio/assets/papers/paper-2-ai-banking.pdf" 100000
+          check_asset "https://ahnafmohsieu.github.io/Portfolio/assets/papers/paper-3-blockchain-banking.pdf" 100000
+          check_asset "https://ahnafmohsieu.github.io/Portfolio/assets/papers/paper-4-green-finance.pdf" 100000
+          check_asset "https://ahnafmohsieu.github.io/Portfolio/assets/papers/paper-5-prime-bank.pdf" 100000
+          check_asset "https://ahnafmohsieu.github.io/Portfolio/assets/reports/report-2-square-pharma-dcf.xlsx" 15000
+
+          tmp404=$(mktemp)
+          code404=$(curl -sS -L --max-time 20 --retry 3 --retry-delay 5 --retry-all-errors -o "$tmp404" -w "%{http_code}" "https://ahnafmohsieu.github.io/Portfolio/nonexistent-healthcheck-path")
+          echo "GET .../nonexistent-healthcheck-path -> HTTP $code404"
+          if [ "$code404" != "404" ] || ! grep -Fq "Page not found" "$tmp404"; then
+            rm -f "$tmp404"
+            echo "Error: custom 404.html check failed (HTTP $code404)"
+            exit 1
+          fi
+          rm -f "$tmp404"
+
+      - name: Check sibling live sites and release downloads
+        run: |
+          set -euo pipefail
           urls=(
-            "https://ahnafmohsieu.github.io/Portfolio/"
-            "https://ahnafmohsieu.github.io/Portfolio/cv/"
-            "https://ahnafmohsieu.github.io/Portfolio/hub/"
             "https://ahnafmohsieu.github.io/Ibadah-Quest/"
             "https://ahnafmohsieu.github.io/Websites/"
             "https://ahnafmohsieu.github.io/Websites/nori/"
             "https://ahnafmohsieu.github.io/Websites/bangubhozon/"
             "https://ahnafmohsieu.github.io/Websites/cafe-neptune/"
+            "https://github.com/AhnafMohsieu/Ibadah-Quest/releases/latest/download/Ibadah-Quest-Android.apk"
+            "https://github.com/AhnafMohsieu/Ibadah-Quest/releases/latest/download/Ibadah-Quest-iOS-unsigned.ipa"
           )
           for url in "${urls[@]}"; do
-            status=$(curl -s -o /dev/null -w "%{http_code}" "$url")
-            echo "Checking $url -> HTTP $status"
-            if [ "$status" != "200" ]; then
-              echo "Error: $url returned HTTP $status instead of 200"
+            code=$(curl -sS -I -L --max-time 20 --retry 4 --retry-delay 5 --retry-all-errors -o /dev/null -w "%{http_code}" "$url")
+            echo "HEAD $url -> HTTP $code"
+            if [ "$code" != "200" ]; then
+              echo "Error: $url returned HTTP $code instead of 200"
               exit 1
             fi
           done
-          echo "All 8 live endpoints healthy!"
+          echo "All live endpoints healthy!"

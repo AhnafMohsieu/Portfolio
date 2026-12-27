@@ -5,39 +5,84 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Md. Mahin Ahmed — Curriculum Vitae</title>
 <meta name="description" content="Curriculum Vitae of Md. Mahin Ahmed, BBA (Finance &amp; FinTech), United International University — General and Banking editions.">
+<link rel="canonical" href="https://ahnafmohsieu.github.io/Portfolio/cv/">
+<meta property="og:title" content="Md. Mahin Ahmed — Curriculum Vitae">
+<meta property="og:description" content="Curriculum Vitae of Md. Mahin Ahmed, BBA (Finance &amp; FinTech), United International University — General and Banking editions.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://ahnafmohsieu.github.io/Portfolio/cv/">
+<meta property="og:image" content="https://ahnafmohsieu.github.io/Portfolio/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Md. Mahin Ahmed — Portfolio, research manuscripts, finance studies, and CV preview">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Md. Mahin Ahmed — Curriculum Vitae">
+<meta name="twitter:description" content="Curriculum Vitae of Md. Mahin Ahmed, BBA (Finance &amp; FinTech), United International University — General and Banking editions.">
+<meta name="twitter:image" content="https://ahnafmohsieu.github.io/Portfolio/assets/og.png">
+<meta name="twitter:image:alt" content="Md. Mahin Ahmed — Portfolio, research manuscripts, finance studies, and CV preview">
+<meta name="theme-color" content="#F4F6F8">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:wght@700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --field: #F4F6F8;
-    --sheet: #FFFFFF;
+    --bg: #F4F6F8;
+    --surface: #FFFFFF;
+    --surface-alt: #EBEEF2;
     --ink: #14202B;
     --muted: #4F5D6B;
-    --accent: #0E5A6B;
     --hairline: #D5DCE3;
-    --display: "IBM Plex Serif", Georgia, "Times New Roman", serif;
-    --body: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
-    --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+    --control-border: #7A8896;
+    --accent: #0E5A6B;
+    --accent-dark: #093F4B;
+    --accent-soft: #E8F1F3;
+    --serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+    --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
   }
 
-  * { box-sizing: border-box; }
+  *, *::before, *::after { box-sizing: border-box; }
 
   html, body { margin: 0; padding: 0; }
 
   body {
-    background: var(--field);
+    background: var(--bg);
     color: var(--ink);
-    font-family: var(--body);
+    font-family: var(--sans);
     font-size: 16px;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
 
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--ink);
+    color: var(--surface);
+    padding: 10px 16px;
+    z-index: 50;
+    font-size: 0.9rem;
+    text-decoration: none;
+  }
+
+  .skip-link:focus { left: 12px; top: 12px; }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
   .wrap {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 40px 20px 56px;
+    width: min(100% - 40px, 920px);
+    margin-inline: auto;
   }
 
   /* ---------- masthead ---------- */
@@ -52,8 +97,15 @@
     margin: 0 0 10px;
   }
 
+  .eyebrow a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .eyebrow a:hover { text-decoration: underline; }
+
   h1 {
-    font-family: var(--display);
+    font-family: var(--serif);
     font-weight: 700;
     font-size: clamp(1.9rem, 5vw, 2.6rem);
     line-height: 1.1;
@@ -64,7 +116,7 @@
   .subtitle {
     color: var(--muted);
     margin: 8px 0 0;
-    max-width: 54ch;
+    max-width: 56ch;
   }
 
   .masthead {
@@ -73,18 +125,20 @@
     align-items: flex-end;
     justify-content: space-between;
     gap: 16px;
-    padding-bottom: 22px;
+    padding: 40px 0 22px;
     border-bottom: 2px solid var(--ink);
   }
 
   .actions {
     display: flex;
+    flex-wrap: wrap;
     gap: 10px;
     align-items: center;
   }
 
   .btn {
-    font-family: var(--body);
+    display: inline-block;
+    font-family: var(--sans);
     font-size: 0.9rem;
     font-weight: 600;
     text-decoration: none;
@@ -92,21 +146,27 @@
     border-radius: 3px;
     border: 1px solid var(--accent);
     background: var(--accent);
-    color: #fff;
-    transition: background-color 160ms ease, color 160ms ease;
+    color: var(--surface);
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
   }
 
-  .btn:hover { background: #0a4754; }
+  .btn:hover {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+  }
 
   .btn--ghost {
     background: transparent;
     color: var(--accent);
   }
 
-  .btn--ghost:hover { background: rgba(14, 90, 107, 0.08); }
+  .btn--ghost:hover {
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    border-color: var(--accent-dark);
+  }
 
-  a:focus-visible,
-  button:focus-visible {
+  :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
   }
@@ -128,33 +188,36 @@
     font-weight: 500;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    text-decoration: none;
     color: var(--muted);
-    background: #e2e6ec;
-    border: 1px solid var(--hairline);
+    background: var(--surface-alt);
+    border: 1px solid var(--control-border);
     border-bottom: none;
     border-radius: 5px 5px 0 0;
     padding: 11px 20px 10px;
-    transform: translateY(1px);
+    cursor: pointer;
     transition: background-color 160ms ease, color 160ms ease;
   }
 
-  .tab:hover { color: var(--ink); background: #eceff3; }
-
-  .tab[aria-current="page"] {
-    background: var(--sheet);
+  .tab:hover {
     color: var(--ink);
-    border-color: var(--hairline);
+    background: var(--accent-soft);
+  }
+
+  .tab[aria-selected="true"] {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--control-border);
     box-shadow: inset 0 3px 0 var(--accent);
     padding-top: 8px;
     padding-bottom: 13px;
+    transform: translateY(1px);
   }
 
   /* ---------- viewer sheet ---------- */
 
   .sheet {
-    background: var(--sheet);
-    border: 1px solid var(--hairline);
+    background: var(--surface);
+    border: 1px solid var(--control-border);
     border-radius: 0 5px 5px 5px;
     position: relative;
     z-index: 1;
@@ -167,17 +230,43 @@
     width: 100%;
     height: clamp(520px, 78vh, 1000px);
     border: 0;
-    background: var(--sheet);
+    background: var(--surface);
+  }
+
+  .sheet.no-inline-pdf .pane object,
+  .pane.pdf-error object {
+    height: auto;
+    min-height: 0;
   }
 
   .pdf-fallback {
-    padding: 56px 24px;
+    padding: 36px 24px;
     text-align: center;
     color: var(--muted);
   }
 
   .pdf-fallback p {
-    margin: 0 0 18px;
+    margin: 0 0 16px;
+  }
+
+  .pdf-fallback p:last-child {
+    margin-bottom: 0;
+  }
+
+  .noscript-bar {
+    margin-top: 12px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--control-border);
+    border-left: 3px solid var(--accent);
+    border-radius: 3px;
+    font-size: 0.9rem;
+    color: var(--ink);
+  }
+
+  .noscript-bar a {
+    color: var(--accent);
+    font-weight: 600;
   }
 
   .sheetmeta {
@@ -186,25 +275,32 @@
     gap: 6px 18px;
     justify-content: space-between;
     align-items: center;
-    padding: 12px 16px;
+    padding: 10px 16px;
     border-top: 1px solid var(--hairline);
     font-family: var(--mono);
     font-size: 0.74rem;
+    font-weight: 400;
     letter-spacing: 0.06em;
     color: var(--muted);
   }
 
   .sheetmeta a {
+    display: inline-block;
+    padding: 5px 0;
     color: var(--accent);
     text-decoration: none;
   }
 
   .sheetmeta a:hover { text-decoration: underline; }
 
-  .sheetmeta .links { display: flex; gap: 16px; }
+  .sheetmeta .links {
+    display: flex;
+    gap: 16px;
+  }
 
-  footer {
+  .site-footer {
     margin-top: 28px;
+    padding-bottom: 56px;
     font-size: 0.85rem;
     color: var(--muted);
     display: flex;
@@ -213,13 +309,20 @@
     justify-content: space-between;
   }
 
-  footer a { color: var(--accent); }
+  .site-footer a {
+    display: inline-block;
+    padding: 2px 0;
+    color: var(--accent);
+  }
 
   @media (max-width: 560px) {
-    .wrap { padding-top: 28px; }
-    .masthead { align-items: flex-start; }
+    .wrap { width: min(100% - 28px, 920px); }
+    .masthead { padding-top: 28px; align-items: flex-start; }
     .tab { padding-left: 14px; padding-right: 14px; }
     .pane object { height: 68vh; min-height: 420px; }
+    .sheet.no-inline-pdf .pane object,
+    .pane.pdf-error object { height: auto; min-height: 0; }
+    .site-footer { padding-bottom: 40px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -228,40 +331,33 @@
 </style>
 </head>
 <body>
-  <main class="wrap">
-    <header class="masthead">
-      <div>
-        <p class="eyebrow"><a href="../" style="color:inherit;text-decoration:none">&larr; Portfolio</a> &middot; Curriculum Vitae &middot; 2026</p>
-        <h1>Md. Mahin Ahmed</h1>
-        <p class="subtitle">BBA in Finance &amp; FinTech, United International University &mdash; two editions of the same record: one general, one built for banking roles.</p>
-      </div>
-      <div class="actions">
-        <a class="btn" id="download-btn" href="Mahin_Ahmed_General_CV.pdf" download>Download PDF</a>
-        <a class="btn btn--ghost" id="open-btn" href="Mahin_Ahmed_General_CV.pdf" target="_blank" rel="noopener">Open in new tab</a>
-      </div>
-    </header>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <nav class="tablist" aria-label="CV editions">
-      <a class="tab" id="tab-general" href="#general" data-target="general">General CV</a>
-      <a class="tab" id="tab-banking" href="#banking" data-target="banking">Banking CV</a>
-    </nav>
+  <header class="masthead wrap">
+    <div>
+      <p class="eyebrow"><a href="../">&larr; Portfolio</a> &middot; Curriculum Vitae &middot; <span id="year">2026</span></p>
+      <h1>Md. Mahin Ahmed</h1>
+      <p class="subtitle">BBA in Finance &amp; FinTech, United International University. Two tailored editions &mdash; one general, one focused on commercial banking.</p>
+    </div>
+    <div class="actions">
+      <a class="btn" id="download-btn" href="Mahin_Ahmed_General_CV.pdf" download>Download PDF</a>
+      <a class="btn btn--ghost" id="open-btn" href="Mahin_Ahmed_General_CV.pdf" target="_blank" rel="noopener noreferrer">Open in new tab<span class="sr-only"> (opens in new tab)</span></a>
+    </div>
+  </header>
 
-    <section class="sheet">
-      <div class="pane" id="pane-general">
-        <object type="application/pdf" data="Mahin_Ahmed_General_CV.pdf#view=FitH"
-                aria-label="General CV PDF viewer">
+  <main id="main" class="wrap" tabindex="-1">
+    <div class="tablist" role="tablist" aria-label="CV editions">
+      <button class="tab" type="button" role="tab" id="tab-general" aria-selected="true" aria-controls="pane-viewer" data-target="general" tabindex="0">General CV</button>
+      <button class="tab" type="button" role="tab" id="tab-banking" aria-selected="false" aria-controls="pane-viewer" data-target="banking" tabindex="-1">Banking CV</button>
+    </div>
+
+    <section class="sheet" id="viewer-sheet" aria-label="CV document viewer">
+      <div class="pane" id="pane-viewer" role="tabpanel" aria-labelledby="tab-general" tabindex="0">
+        <object type="application/pdf" data="Mahin_Ahmed_General_CV.pdf#view=Fit"
+                data-edition="general" aria-label="General CV PDF viewer">
           <div class="pdf-fallback">
-            <p>Inline PDF preview is unavailable in this browser.</p>
-            <p><a class="btn" href="Mahin_Ahmed_General_CV.pdf" target="_blank" rel="noopener">Open General CV (PDF)</a></p>
-          </div>
-        </object>
-      </div>
-      <div class="pane" id="pane-banking" hidden>
-        <object type="application/pdf" data-src="Mahin_Ahmed_Banking_CV.pdf#view=FitH"
-                aria-label="Banking CV PDF viewer">
-          <div class="pdf-fallback">
-            <p>Inline PDF preview is unavailable in this browser.</p>
-            <p><a class="btn" href="Mahin_Ahmed_Banking_CV.pdf" target="_blank" rel="noopener">Open Banking CV (PDF)</a></p>
+            <p class="pdf-fallback__msg">Inline PDF preview is unavailable in this browser.</p>
+            <p><a class="btn" href="Mahin_Ahmed_General_CV.pdf" target="_blank" rel="noopener noreferrer">Open General CV (PDF)<span class="sr-only"> (opens in new tab)</span></a></p>
           </div>
         </object>
       </div>
@@ -269,67 +365,171 @@
       <div class="sheetmeta">
         <span id="filecode">FILE 01 / GENERAL &middot; 1 PAGE &middot; PDF</span>
         <span class="links">
-          <a id="meta-open" href="Mahin_Ahmed_General_CV.pdf" target="_blank" rel="noopener">Open raw PDF</a>
+          <a id="meta-open" href="Mahin_Ahmed_General_CV.pdf" target="_blank" rel="noopener noreferrer">Open PDF<span class="sr-only"> (opens in new tab)</span></a>
           <a id="meta-download" href="Mahin_Ahmed_General_CV.pdf" download>Download</a>
         </span>
       </div>
     </section>
 
-    <footer>
-      <span>Dhaka, Bangladesh &middot; <a href="https://linkedin.com/in/mdmahinahmed" target="_blank" rel="noopener">linkedin.com/in/mdmahinahmed</a> &middot; <a href="../">Portfolio</a></span>
-    </footer>
+    <noscript>
+      <div class="noscript-bar">
+        JavaScript is off, so tab switching is unavailable. Direct PDF links:
+        <a href="Mahin_Ahmed_General_CV.pdf">General CV (PDF)</a> &middot;
+        <a href="Mahin_Ahmed_Banking_CV.pdf">Banking CV (PDF)</a>.
+      </div>
+    </noscript>
   </main>
+
+  <footer class="wrap site-footer">
+    <span>Dhaka, Bangladesh &middot; <a href="https://linkedin.com/in/mdmahinahmed" target="_blank" rel="noopener noreferrer">linkedin.com/in/mdmahinahmed<span class="sr-only"> (opens in new tab)</span></a> &middot; <a href="../">Portfolio</a></span>
+  </footer>
 
   <script>
     (function () {
       var EDITIONS = {
         general: {
           file: "Mahin_Ahmed_General_CV.pdf",
-          code: "FILE 01 / GENERAL \u00B7 1 PAGE \u00B7 PDF"
+          code: "FILE 01 / GENERAL \u00B7 1 PAGE \u00B7 PDF",
+          label: "General"
         },
         banking: {
           file: "Mahin_Ahmed_Banking_CV.pdf",
-          code: "FILE 02 / BANKING \u00B7 1 PAGE \u00B7 PDF"
+          code: "FILE 02 / BANKING \u00B7 1 PAGE \u00B7 PDF",
+          label: "Banking"
         }
       };
 
-      var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+      var tablist = document.querySelector(".tablist");
+      var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab[role='tab']"));
+      var sheet = document.getElementById("viewer-sheet");
+      var viewerPane = document.getElementById("pane-viewer");
       var codeEl = document.getElementById("filecode");
+      var yearEl = document.getElementById("year");
 
-      function activate(id) {
-        if (!EDITIONS[id]) { id = "general"; }
-        var meta = EDITIONS[id];
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      if (navigator.pdfViewerEnabled === false && sheet) {
+        sheet.classList.add("no-inline-pdf");
+      }
+
+      function bindErrorHandler(obj) {
+        obj.addEventListener("error", function () {
+          viewerPane.classList.add("pdf-error");
+          var msg = viewerPane.querySelector(".pdf-fallback__msg");
+          if (msg) {
+            msg.textContent = "Could not load the PDF preview right now.";
+          }
+        });
+      }
+
+      function createPdfObject(key, meta) {
+        var obj = document.createElement("object");
+        obj.type = "application/pdf";
+        obj.data = meta.file + "#view=Fit";
+        obj.dataset.edition = key;
+        obj.setAttribute("aria-label", meta.label + " CV PDF viewer");
+
+        var fb = document.createElement("div");
+        fb.className = "pdf-fallback";
+
+        var msg = document.createElement("p");
+        msg.className = "pdf-fallback__msg";
+        msg.textContent = "Inline PDF preview is unavailable in this browser.";
+
+        var actionWrap = document.createElement("p");
+        var link = document.createElement("a");
+        link.className = "btn";
+        link.href = meta.file;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Open " + meta.label + " CV (PDF)";
+
+        var cue = document.createElement("span");
+        cue.className = "sr-only";
+        cue.textContent = " (opens in new tab)";
+        link.appendChild(cue);
+
+        actionWrap.appendChild(link);
+        fb.appendChild(msg);
+        fb.appendChild(actionWrap);
+        obj.appendChild(fb);
+        bindErrorHandler(obj);
+        return obj;
+      }
+
+      var initialObj = viewerPane ? viewerPane.querySelector("object") : null;
+      if (initialObj) {
+        bindErrorHandler(initialObj);
+      }
+
+      function activate(editionId, updateHash) {
+        var activeKey = EDITIONS[editionId] ? editionId : "general";
+        var meta = EDITIONS[activeKey];
 
         tabs.forEach(function (tab) {
-          if (tab.dataset.target === id) {
-            tab.setAttribute("aria-current", "page");
-          } else {
-            tab.removeAttribute("aria-current");
-          }
+          var selected = tab.dataset.target === activeKey;
+          tab.setAttribute("aria-selected", String(selected));
+          tab.tabIndex = selected ? 0 : -1;
         });
 
-        Object.keys(EDITIONS).forEach(function (key) {
-          var pane = document.getElementById("pane-" + key);
-          var isOn = key === id;
-          pane.hidden = !isOn;
-          var obj = pane.querySelector("object");
-          if (isOn && obj.dataset.src) {
-            obj.data = obj.dataset.src;
-            delete obj.dataset.src;
+        if (viewerPane) {
+          viewerPane.setAttribute("aria-labelledby", "tab-" + activeKey);
+          var currentObj = viewerPane.querySelector("object");
+          if (!currentObj || currentObj.dataset.edition !== activeKey) {
+            viewerPane.classList.remove("pdf-error");
+            viewerPane.replaceChildren(createPdfObject(activeKey, meta));
           }
-        });
+        }
 
-        ["download-btn", "open-btn", "meta-open", "meta-download"].forEach(function (id) {
-          document.getElementById(id).href = meta.file;
+        ["download-btn", "open-btn", "meta-open", "meta-download"].forEach(function (btnId) {
+          var link = document.getElementById(btnId);
+          if (link) link.href = meta.file;
         });
         codeEl.textContent = meta.code;
-        document.title = "Md. Mahin Ahmed \u2014 " +
-          (id === "banking" ? "Banking" : "General") + " CV";
+        document.title = "Md. Mahin Ahmed \u2014 " + meta.label + " CV";
+
+        if (updateHash) {
+          var nextHash = "#" + activeKey;
+          if (location.hash !== nextHash) {
+            history.replaceState(null, "", nextHash);
+          }
+        }
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          activate(tab.dataset.target, true);
+        });
+      });
+
+      if (tablist) {
+        tablist.addEventListener("keydown", function (event) {
+          var idx = tabs.indexOf(document.activeElement);
+          if (idx === -1) return;
+          var nextIdx = idx;
+          if (event.key === "ArrowRight") {
+            nextIdx = (idx + 1) % tabs.length;
+          } else if (event.key === "ArrowLeft") {
+            nextIdx = (idx - 1 + tabs.length) % tabs.length;
+          } else if (event.key === "Home") {
+            nextIdx = 0;
+          } else if (event.key === "End") {
+            nextIdx = tabs.length - 1;
+          } else {
+            return;
+          }
+          event.preventDefault();
+          var nextTab = tabs[nextIdx];
+          nextTab.focus();
+          activate(nextTab.dataset.target, true);
+        });
       }
 
       function fromHash() {
-        var id = (location.hash || "").replace("#", "").toLowerCase();
-        activate(EDITIONS[id] ? id : "general");
+        var hashKey = (location.hash || "").replace(/^#/, "").toLowerCase();
+        activate(EDITIONS[hashKey] ? hashKey : "general", false);
       }
 
       window.addEventListener("hashchange", fromHash);

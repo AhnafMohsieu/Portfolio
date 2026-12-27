@@ -6,8 +6,10 @@
   --ink: #14202B;
   --muted: #4F5D6B;
   --hairline: #D5DCE3;
+  --control-border: #7A8896;
   --accent: #0E5A6B;
   --accent-dark: #093F4B;
+  --accent-soft: #E8F1F3;
   --serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
   --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
@@ -35,7 +37,7 @@ body {
 a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
 a:hover { color: var(--accent-dark); }
 
-a:focus-visible {
+:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
@@ -131,10 +133,10 @@ h1 {
 .button--ghost {
   background: transparent;
   color: var(--ink);
-  border-color: var(--hairline);
+  border-color: var(--control-border);
 }
 .button--ghost:hover {
-  background: #E8F1F3;
+  background: var(--accent-soft);
   border-color: var(--accent);
   color: var(--accent-dark);
 }
@@ -207,6 +209,21 @@ h2 {
 
 @media (max-width: 720px) {
   .grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 520px) {
+  .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .actions .button { text-align: center; }
+  .actions .button:first-child { grid-column: 1 / -1; }
+  .elsewhere {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 16px;
+  }
+  .elsewhere li:first-child { grid-column: 1 / -1; }
 }
 
 @media (prefers-reduced-motion: reduce) {

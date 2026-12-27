@@ -2,7 +2,7 @@
 
 [![Live site](https://img.shields.io/badge/live-view-0E5A6B?style=flat-square)](https://ahnafmohsieu.github.io/Portfolio/) [![License](https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey?style=flat-square)](LICENSE)
 
-Single-page portfolio for Md. Mahin Ahmed — BBA in Finance & FinTech (United International University, Dhaka). Lists shipped apps, static archives of three WordPress storefronts, five unpublished research manuscripts, and ten finance and business deliverables.
+Single-page main portfolio plus `/cv/` and `/hub/` for Md. Mahin Ahmed — BBA in Finance & FinTech (United International University, Dhaka). Lists one shipped app (Ibadah Quest), static archives of three WordPress storefronts, five working manuscripts, and ten finance and business studies.
 
 Live site: https://ahnafmohsieu.github.io/Portfolio/
 
@@ -41,9 +41,9 @@ Served by GitHub Pages from `main` / `/ (root)`. No build step or dependencies.
 
 ## Known limitations
 
-- The three WordPress storefronts are static captures hosted under [Websites](https://ahnafmohsieu.github.io/Websites/). Browsing works; PHP/MySQL actions (cart, checkout, account) are intercepted client-side.
+- The three WordPress storefronts are static captures hosted under [Websites](https://ahnafmohsieu.github.io/Websites/). Browsing works; PHP/MySQL checkout is replaced by a client-side Demo Cart (no real orders or payments).
 - The five research PDFs are working manuscripts prepared for submission, not published articles.
-- `Sundarban Honey Co.` (`report-10`) is an unmodified earlier business plan kept separately under the `Earlier` filter.
+- `Sundarban Honey Co.` (`report-10`) is an earlier course business plan kept separately under the `Earlier` filter.
 
 ## License
 
