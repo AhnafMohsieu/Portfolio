@@ -19,44 +19,30 @@
 <meta name="twitter:description" content="Curriculum Vitae of Md. Mahin Ahmed, BBA (Finance &amp; FinTech), United International University — General and Banking editions.">
 <meta name="twitter:image" content="https://ahnafmohsieu.github.io/Portfolio/assets/og.png">
 <meta name="twitter:image:alt" content="Md. Mahin Ahmed — Portfolio, research manuscripts, finance studies, and CV preview">
-<meta name="theme-color" content="#FAF9F6">
+<meta name="theme-color" content="#F4F6F8">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:wght@700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #FAF9F6;
+    --bg: #F4F6F8;
     --surface: #FFFFFF;
-    --surface-alt: #F1EFEA;
-    --ink: #0F1A1C;
-    --muted: #4A585B;
-    --hairline: #E2DFD7;
-    --control-border: #8B9699;
-    --accent: #0B5D4B;
-    --accent-dark: #084538;
-    --accent-soft: #E6F2EE;
-    --shadow-sm: 0 1px 2px rgba(15, 26, 28, 0.04), 0 8px 24px -16px rgba(15, 26, 28, 0.14);
-    --serif: "Fraunces", Georgia, "Times New Roman", serif;
-    --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    --surface-alt: #EBEEF2;
+    --ink: #14202B;
+    --muted: #4F5D6B;
+    --hairline: #D5DCE3;
+    --control-border: #7A8896;
+    --accent: #0E5A6B;
+    --accent-dark: #093F4B;
+    --accent-soft: #E8F1F3;
+    --serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+    --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
   }
 
-  [data-theme="dark"] {
-    --bg: #0B1112;
-    --surface: #121B1D;
-    --surface-alt: #192427;
-    --ink: #F0F2F1;
-    --muted: #9AA8AA;
-    --hairline: #233236;
-    --control-border: #4D6065;
-    --accent: #2FB595;
-    --accent-dark: #4ED2B2;
-    --accent-soft: #132D27;
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25), 0 8px 24px -16px rgba(0, 0, 0, 0.5);
-  }
-
   *, *::before, *::after { box-sizing: border-box; }
+
   html, body { margin: 0; padding: 0; }
 
   body {
@@ -64,7 +50,7 @@
     color: var(--ink);
     font-family: var(--sans);
     font-size: 16px;
-    line-height: 1.55;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -73,12 +59,10 @@
     left: -9999px;
     top: 0;
     background: var(--ink);
-    color: var(--bg);
+    color: var(--surface);
     padding: 10px 16px;
-    border-radius: 8px;
     z-index: 50;
     font-size: 0.9rem;
-    font-weight: 600;
     text-decoration: none;
   }
 
@@ -97,15 +81,17 @@
   }
 
   .wrap {
-    width: min(100% - 40px, 940px);
+    width: min(100% - 40px, 920px);
     margin-inline: auto;
   }
+
+  /* ---------- masthead ---------- */
 
   .eyebrow {
     font-family: var(--mono);
     font-size: 0.72rem;
     font-weight: 500;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--accent);
     margin: 0 0 10px;
@@ -121,9 +107,9 @@
   h1 {
     font-family: var(--serif);
     font-weight: 700;
-    font-size: clamp(1.9rem, 5vw, 2.7rem);
-    line-height: 1.08;
-    letter-spacing: -0.02em;
+    font-size: clamp(1.9rem, 5vw, 2.6rem);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
     margin: 0;
   }
 
@@ -131,7 +117,6 @@
     color: var(--muted);
     margin: 8px 0 0;
     max-width: 56ch;
-    font-size: 0.96rem;
   }
 
   .masthead {
@@ -139,9 +124,9 @@
     flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 18px;
-    padding: 36px 0 24px;
-    border-bottom: 1px solid var(--hairline);
+    gap: 16px;
+    padding: 40px 0 22px;
+    border-bottom: 2px solid var(--ink);
   }
 
   .actions {
@@ -152,22 +137,18 @@
   }
 
   .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    display: inline-block;
     font-family: var(--sans);
-    font-size: 0.88rem;
+    font-size: 0.9rem;
     font-weight: 600;
     text-decoration: none;
     padding: 10px 18px;
-    border-radius: 999px;
+    border-radius: 3px;
     border: 1px solid var(--accent);
     background: var(--accent);
-    color: #FFFFFF;
-    transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    color: var(--surface);
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
   }
-
-  [data-theme="dark"] .btn { color: #06211B; }
 
   .btn:hover {
     background: var(--accent-dark);
@@ -175,46 +156,27 @@
   }
 
   .btn--ghost {
-    background: var(--surface);
-    color: var(--ink);
-    border-color: var(--hairline);
+    background: transparent;
+    color: var(--accent);
   }
-
-  [data-theme="dark"] .btn--ghost { color: var(--ink); }
 
   .btn--ghost:hover {
     background: var(--accent-soft);
-    color: var(--accent);
-    border-color: var(--accent);
+    color: var(--accent-dark);
+    border-color: var(--accent-dark);
   }
-
-  .theme-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 13px;
-    border-radius: 999px;
-    border: 1px solid var(--hairline);
-    background: var(--surface);
-    color: var(--ink);
-    font-family: var(--mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    cursor: pointer;
-  }
-
-  .theme-toggle:hover { border-color: var(--accent); }
 
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
   }
 
+  /* ---------- folder tabs ---------- */
+
   .tablist {
     display: flex;
-    gap: 8px;
-    margin: 24px 0 0;
+    gap: 6px;
+    margin: 26px 0 0;
     padding: 0;
     position: relative;
     z-index: 2;
@@ -222,18 +184,18 @@
 
   .tab {
     font-family: var(--mono);
-    font-size: 0.76rem;
+    font-size: 0.78rem;
     font-weight: 500;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--muted);
     background: var(--surface-alt);
     border: 1px solid var(--control-border);
     border-bottom: none;
-    border-radius: 12px 12px 0 0;
+    border-radius: 5px 5px 0 0;
     padding: 11px 20px 10px;
     cursor: pointer;
-    transition: background-color 140ms ease, color 140ms ease;
+    transition: background-color 160ms ease, color 160ms ease;
   }
 
   .tab:hover {
@@ -246,17 +208,17 @@
     color: var(--ink);
     border-color: var(--control-border);
     box-shadow: inset 0 3px 0 var(--accent);
-    padding-top: 9px;
-    padding-bottom: 12px;
+    padding-top: 8px;
+    padding-bottom: 13px;
     transform: translateY(1px);
   }
+
+  /* ---------- viewer sheet ---------- */
 
   .sheet {
     background: var(--surface);
     border: 1px solid var(--control-border);
-    border-radius: 0 14px 14px 14px;
-    box-shadow: var(--shadow-sm);
-    overflow: hidden;
+    border-radius: 0 5px 5px 5px;
     position: relative;
     z-index: 1;
   }
@@ -283,8 +245,13 @@
     color: var(--muted);
   }
 
-  .pdf-fallback p { margin: 0 0 16px; }
-  .pdf-fallback p:last-child { margin-bottom: 0; }
+  .pdf-fallback p {
+    margin: 0 0 16px;
+  }
+
+  .pdf-fallback p:last-child {
+    margin-bottom: 0;
+  }
 
   .noscript-bar {
     margin-top: 12px;
@@ -292,12 +259,15 @@
     background: var(--surface);
     border: 1px solid var(--control-border);
     border-left: 3px solid var(--accent);
-    border-radius: 10px;
+    border-radius: 3px;
     font-size: 0.9rem;
     color: var(--ink);
   }
 
-  .noscript-bar a { color: var(--accent); font-weight: 600; }
+  .noscript-bar a {
+    color: var(--accent);
+    font-weight: 600;
+  }
 
   .sheetmeta {
     display: flex;
@@ -305,29 +275,33 @@
     gap: 6px 18px;
     justify-content: space-between;
     align-items: center;
-    padding: 12px 18px;
+    padding: 10px 16px;
     border-top: 1px solid var(--hairline);
     font-family: var(--mono);
     font-size: 0.74rem;
+    font-weight: 400;
     letter-spacing: 0.06em;
     color: var(--muted);
   }
 
   .sheetmeta a {
     display: inline-block;
-    padding: 4px 0;
+    padding: 5px 0;
     color: var(--accent);
     text-decoration: none;
   }
 
   .sheetmeta a:hover { text-decoration: underline; }
-  .sheetmeta .links { display: flex; gap: 16px; }
+
+  .sheetmeta .links {
+    display: flex;
+    gap: 16px;
+  }
 
   .site-footer {
     margin-top: 28px;
     padding-bottom: 56px;
-    font-family: var(--mono);
-    font-size: 0.76rem;
+    font-size: 0.85rem;
     color: var(--muted);
     display: flex;
     flex-wrap: wrap;
@@ -335,11 +309,15 @@
     justify-content: space-between;
   }
 
-  .site-footer a { color: var(--accent); }
+  .site-footer a {
+    display: inline-block;
+    padding: 2px 0;
+    color: var(--accent);
+  }
 
   @media (max-width: 560px) {
-    .wrap { width: min(100% - 28px, 940px); }
-    .masthead { padding-top: 24px; align-items: flex-start; }
+    .wrap { width: min(100% - 28px, 920px); }
+    .masthead { padding-top: 28px; align-items: flex-start; }
     .tab { padding-left: 14px; padding-right: 14px; }
     .pane object { height: 68vh; min-height: 420px; }
     .sheet.no-inline-pdf .pane object,
@@ -364,7 +342,6 @@
     <div class="actions">
       <a class="btn" id="download-btn" href="Mahin_Ahmed_General_CV.pdf" download>Download PDF</a>
       <a class="btn btn--ghost" id="open-btn" href="Mahin_Ahmed_General_CV.pdf" target="_blank" rel="noopener noreferrer">Open in new tab<span class="sr-only"> (opens in new tab)</span></a>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">Dark</button>
     </div>
   </header>
 
@@ -428,33 +405,9 @@
       var viewerPane = document.getElementById("pane-viewer");
       var codeEl = document.getElementById("filecode");
       var yearEl = document.getElementById("year");
-      var toggleBtn = document.getElementById("theme-toggle");
-      var rootEl = document.documentElement;
 
       if (yearEl) {
         yearEl.textContent = String(new Date().getFullYear());
-      }
-
-      if (toggleBtn && rootEl) {
-        var storage = null;
-        try { storage = window.localStorage; } catch (_) { storage = null; }
-        function setTheme(mode, persist) {
-          var dark = mode === "dark";
-          if (dark) rootEl.setAttribute("data-theme", "dark");
-          else rootEl.removeAttribute("data-theme");
-          toggleBtn.setAttribute("aria-pressed", String(dark));
-          toggleBtn.textContent = dark ? "Light" : "Dark";
-          if (persist && storage) {
-            try { storage.setItem("portfolio_theme", dark ? "dark" : "light"); } catch (_) {}
-          }
-        }
-        var saved = null;
-        if (storage) { try { saved = storage.getItem("portfolio_theme"); } catch (_) {} }
-        var prefersDark = typeof window.matchMedia === "function" && window.matchMedia("(prefers-color-scheme: dark)").matches;
-        setTheme(saved || (prefersDark ? "dark" : "light"), false);
-        toggleBtn.addEventListener("click", function () {
-          setTheme(rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark", true);
-        });
       }
 
       if (navigator.pdfViewerEnabled === false && sheet) {
