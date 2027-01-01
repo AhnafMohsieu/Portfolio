@@ -272,7 +272,7 @@ test("all HTML pages have valid markup, landmarks, single h1, unique IDs, and wo
     }
 
     assert.ok(doc.opens.some((el) => el.tag === "header"), `${pageFile}: missing <header>`);
-    assert.ok(doc.opens.some((el) => el.tag === "main" && getAttr(el, "id") === "main"), `${pageFile}: missing <main id="main">`);
+    assert.ok(doc.opens.some((el) => el.tag === "main" && getAttr(el, "id") === "main" && getAttr(el, "tabindex") === "-1"), `${pageFile}: missing <main id="main" tabindex="-1">`);
     assert.ok(
       doc.opens.some((el) => el.tag === "a" && getAttr(el, "href") === "#main"),
       `${pageFile}: missing skip link to #main`,
@@ -345,6 +345,7 @@ test("SEO, canonical, OG/Twitter, favicon, 404.html, robots.txt, and sitemap.xml
       "https://ahnafmohsieu.github.io/Portfolio/assets/og.png",
       `${pageFile}: bad twitter:image`,
     );
+    assert.ok(meta("name", "twitter:image:alt"), `${pageFile}: missing twitter:image:alt`);
   }
 
   const errPage = read("404.html");
