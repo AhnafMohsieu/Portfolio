@@ -1,5 +1,5 @@
-/* Filter controls for Finance & Business Studies.
-   Progressive enhancement: without JS every row remains visible. */
+/* Portfolio runtime: Finance filters, Light/Dark theme toggle, and year.
+   Progressive enhancement: works cleanly without JS. */
 (function () {
   "use strict";
 
@@ -59,6 +59,41 @@
 
     window.addEventListener("hashchange", function () { syncFromHash(true); });
     syncFromHash(false);
+  }
+
+  var toggleBtn = document.getElementById("theme-toggle");
+  var rootEl = document.documentElement;
+  if (toggleBtn && rootEl) {
+    var storage = null;
+    try { storage = window.localStorage; } catch (_) { storage = null; }
+
+    function setTheme(mode, persist) {
+      var dark = mode === "dark";
+      if (dark) {
+        rootEl.setAttribute("data-theme", "dark");
+      } else {
+        rootEl.removeAttribute("data-theme");
+      }
+      toggleBtn.setAttribute("aria-pressed", String(dark));
+      var lbl = toggleBtn.querySelector ? toggleBtn.querySelector(".theme-toggle__label") : null;
+      if (lbl) lbl.textContent = dark ? "Light" : "Dark";
+      if (persist && storage) {
+        try { storage.setItem("portfolio_theme", dark ? "dark" : "light"); } catch (_) {}
+      }
+    }
+
+    var saved = null;
+    if (storage) {
+      try { saved = storage.getItem("portfolio_theme"); } catch (_) {}
+    }
+    var prefersDark = typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches;
+    setTheme(saved || (prefersDark ? "dark" : "light"), false);
+
+    toggleBtn.addEventListener("click", function () {
+      var isDark = rootEl.getAttribute("data-theme") === "dark";
+      setTheme(isDark ? "light" : "dark", true);
+    });
   }
 
   var year = document.getElementById("year");
