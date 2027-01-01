@@ -3,12 +3,12 @@
 :root {
   --bg: #FAF6EE;
   --surface: #FFFDF8;
-  --ink: #231D15;
-  --muted: #625645;
-  --hairline: #E6DCCB;
+  --ink: #111111;
+  --muted: #26221C;
+  --hairline: #D8CCB8;
   --control-border: #B8A587;
-  --accent: #8C6420;
-  --accent-dark: #6B4A14;
+  --accent: #6E4B10;
+  --accent-dark: #4A3108;
   --accent-soft: #F7EEDB;
   --gold: #C9A24D;
   --serif: "Newsreader", Georgia, "Times New Roman", serif;

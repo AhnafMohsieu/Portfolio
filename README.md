@@ -25,7 +25,7 @@ Live site: https://ahnafmohsieu.github.io/Portfolio/
 - `/cv/` — viewer switching between General and Banking CV PDFs (`cv/`)
 - `/hub/` — compact project directory (`hub/`)
 
-All three pages share the same Cream & Light Gold palette (`#FAF6EE`, `#FFFDF8`, `#231D15`, `#8C6420`, `#C9A24D`) and `Newsreader` / `Inter` / `IBM Plex Mono` typography.
+All three pages share the same Cream & Light Gold palette (`#FAF6EE`, `#FFFDF8`, `#111111`, `#6E4B10`, `#C9A24D`) and `Newsreader` / `Inter` / `IBM Plex Mono` typography.
 
 ## Tests
 

@@ -370,8 +370,8 @@ test("stylesheets and cv share Cream & Light Gold tokens, valid CSS, and reduced
   for (const file of ["styles.css", "hub/styles.css", "cv/index.html", "404.html"]) {
     const content = read(file);
     assert.ok(content.includes("#FAF6EE"), `${file} missing #FAF6EE`);
-    assert.ok(content.includes("#231D15"), `${file} missing #231D15`);
-    assert.ok(content.includes("#8C6420"), `${file} missing #8C6420`);
+    assert.ok(content.includes("#111111"), `${file} missing #111111`);
+    assert.ok(content.includes("#6E4B10"), `${file} missing #6E4B10`);
     if (file !== "404.html") {
       assert.ok(content.includes("--control-border: #B8A587"), `${file} missing --control-border: #B8A587`);
     }
