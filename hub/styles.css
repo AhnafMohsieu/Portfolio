@@ -1,15 +1,16 @@
-/* Hub — shared Petrol & Paper tokens with / and /cv/ */
+/* Hub — shared Cream & Light Gold tokens with / and /cv/ */
 
 :root {
-  --bg: #F4F6F8;
-  --surface: #FFFFFF;
-  --ink: #14202B;
-  --muted: #4F5D6B;
-  --hairline: #D5DCE3;
-  --control-border: #7A8896;
-  --accent: #0E5A6B;
-  --accent-dark: #093F4B;
-  --accent-soft: #E8F1F3;
+  --bg: #FAF6EE;
+  --surface: #FFFDF8;
+  --ink: #231D15;
+  --muted: #625645;
+  --hairline: #E6DCCB;
+  --control-border: #B8A587;
+  --accent: #8C6420;
+  --accent-dark: #6B4A14;
+  --accent-soft: #F7EEDB;
+  --gold: #C9A24D;
   --serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
   --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;

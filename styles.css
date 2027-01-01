@@ -1,18 +1,19 @@
 /* Portfolio — Md. Mahin Ahmed
-   Unified Petrol & Paper system shared with /cv/ and /hub/.
+   Unified Cream & Light Gold system shared with /cv/ and /hub/.
    No framework, no build step. */
 
 :root {
-  --bg: #F4F6F8;
-  --surface: #FFFFFF;
-  --surface-alt: #EBEEF2;
-  --ink: #14202B;
-  --muted: #4F5D6B;
-  --hairline: #D5DCE3;
-  --control-border: #7A8896;
-  --accent: #0E5A6B;
-  --accent-dark: #093F4B;
-  --accent-soft: #E8F1F3;
+  --bg: #FAF6EE;
+  --surface: #FFFDF8;
+  --surface-alt: #F3ECE0;
+  --ink: #231D15;
+  --muted: #625645;
+  --hairline: #E6DCCB;
+  --control-border: #B8A587;
+  --accent: #8C6420;
+  --accent-dark: #6B4A14;
+  --accent-soft: #F7EEDB;
+  --gold: #C9A24D;
   --shell: 1120px;
   --measure: 66ch;
   --serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
@@ -226,7 +227,7 @@ a:hover { color: var(--accent-dark); }
 .ledger-card {
   background: var(--surface);
   border: 1px solid var(--hairline);
-  border-top: 3px solid var(--accent);
+  border-top: 3px solid var(--gold);
   border-radius: 3px;
   padding: 18px 20px;
 }
@@ -339,10 +340,10 @@ h2 {
   justify-self: center;
   width: 100%;
   max-width: 248px;
-  background: #14202B;
+  background: #231D15;
   border-radius: 26px;
   padding: 8px;
-  box-shadow: 0 12px 28px -18px rgba(20, 32, 43, 0.45);
+  box-shadow: 0 12px 28px -18px rgba(35, 29, 21, 0.42);
 }
 
 .phone-frame img {
@@ -487,7 +488,7 @@ h2 {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #BAC4CF;
+  background: #D4C3A3;
 }
 
 .shot-url {
@@ -540,7 +541,7 @@ h2 {
   margin: 14px 0 0;
   padding: 12px 16px;
   background: var(--surface);
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--gold);
   border-top: 1px solid var(--hairline);
   border-right: 1px solid var(--hairline);
   border-bottom: 1px solid var(--hairline);
