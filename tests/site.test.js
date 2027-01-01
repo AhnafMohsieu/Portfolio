@@ -328,7 +328,7 @@ test("SEO, canonical, OG/Twitter, favicon, 404.html, robots.txt, and sitemap.xml
     assert.strictEqual(canonical ? getAttr(canonical, "href") : null, canonicalUrl, `${pageFile}: bad canonical`);
     assert.ok(icon && getAttr(icon, "href").endsWith("favicon.svg"), `${pageFile}: missing favicon.svg`);
     assert.ok(meta("name", "description"), `${pageFile}: missing description`);
-    assert.strictEqual(meta("name", "theme-color"), "#FAF6EE", `${pageFile}: bad theme-color`);
+    assert.strictEqual(meta("name", "theme-color"), "#F4F8FC", `${pageFile}: bad theme-color`);
     assert.strictEqual(meta("property", "og:url"), canonicalUrl, `${pageFile}: bad og:url`);
     assert.ok(meta("property", "og:title"), `${pageFile}: missing og:title`);
     assert.ok(meta("property", "og:description"), `${pageFile}: missing og:description`);
@@ -366,14 +366,14 @@ test("SEO, canonical, OG/Twitter, favicon, 404.html, robots.txt, and sitemap.xml
   }
 });
 
-test("stylesheets and cv share Cream & Light Gold tokens, valid CSS, and reduced motion", () => {
+test("stylesheets and cv share Sky Light & Black-Text tokens, valid CSS, and reduced motion", () => {
   for (const file of ["styles.css", "hub/styles.css", "cv/index.html", "404.html"]) {
     const content = read(file);
-    assert.ok(content.includes("#FAF6EE"), `${file} missing #FAF6EE`);
+    assert.ok(content.includes("#F4F8FC"), `${file} missing #F4F8FC`);
     assert.ok(content.includes("#111111"), `${file} missing #111111`);
-    assert.ok(content.includes("#6E4B10"), `${file} missing #6E4B10`);
+    assert.ok(content.includes("#38BDF8"), `${file} missing #38BDF8`);
     if (file !== "404.html") {
-      assert.ok(content.includes("--control-border: #B8A587"), `${file} missing --control-border: #B8A587`);
+      assert.ok(content.includes("--control-border: #8EB2CC"), `${file} missing --control-border: #8EB2CC`);
     }
 
     const css = file.endsWith(".html")

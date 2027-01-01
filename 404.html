@@ -5,22 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found — Md. Mahin Ahmed</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#FAF6EE">
+<meta name="theme-color" content="#F4F8FC">
 <link rel="icon" href="/Portfolio/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #FAF6EE;
-    --surface: #FFFDF8;
+    --bg: #F4F8FC;
+    --surface: #FFFFFF;
     --ink: #111111;
-    --muted: #26221C;
-    --hairline: #D8CCB8;
-    --accent: #6E4B10;
-    --accent-dark: #4A3108;
-    --accent-soft: #F7EEDB;
-    --gold: #C9A24D;
+    --muted: #2B2B2B;
+    --hairline: #D5E4F0;
+    --accent: #38BDF8;
+    --accent-dark: #0EA5E9;
+    --accent-soft: #E0F2FE;
     --serif: "Newsreader", Georgia, "Times New Roman", serif;
     --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
@@ -35,9 +34,9 @@
     flex-direction: column;
     background-color: var(--bg);
     background-image:
-      radial-gradient(ellipse 75% 48% at 88% 6%, rgba(214, 174, 84, 0.26), transparent 62%),
-      radial-gradient(ellipse 65% 45% at 10% 18%, rgba(23, 20, 17, 0.09), transparent 60%),
-      linear-gradient(180deg, rgba(250, 246, 238, 0.55) 0%, rgba(235, 224, 202, 0.45) 100%);
+      radial-gradient(ellipse 75% 48% at 88% 6%, rgba(56, 189, 248, 0.18), transparent 62%),
+      radial-gradient(ellipse 65% 45% at 10% 18%, rgba(17, 17, 17, 0.05), transparent 60%),
+      linear-gradient(180deg, rgba(244, 248, 252, 0.65) 0%, rgba(232, 242, 251, 0.55) 100%);
     background-attachment: fixed;
     color: var(--ink);
     font-family: var(--sans);
@@ -47,12 +46,13 @@
   }
 
   a {
-    color: var(--accent);
+    color: var(--ink);
     text-underline-offset: 3px;
-    text-decoration-thickness: 1px;
+    text-decoration-thickness: 1.5px;
+    text-decoration-color: var(--accent);
   }
 
-  a:hover { color: var(--accent-dark); }
+  a:hover { color: var(--ink); text-decoration-color: var(--accent-dark); }
 
   :focus-visible {
     outline: 2px solid var(--accent);
@@ -107,7 +107,7 @@
     width: 100%;
     background: var(--surface);
     border: 1px solid var(--hairline);
-    border-top: 3px solid var(--gold);
+    border-top: 3px solid var(--accent);
     border-radius: 4px;
     padding: 32px;
   }
@@ -119,7 +119,7 @@
     font-weight: 500;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--accent);
+    color: var(--ink);
   }
 
   h1 {
@@ -158,13 +158,20 @@
   }
 
   .btn:hover {
-    background: var(--accent);
+    background: var(--accent-soft);
     border-color: var(--accent);
-    color: var(--surface);
+    color: var(--ink);
   }
 
   .btn--solid {
     background: var(--ink);
+    color: var(--surface);
+  }
+
+  .btn--solid:hover {
+    background: var(--ink);
+    border-color: var(--accent);
+    box-shadow: inset 0 -3px 0 var(--accent);
     color: var(--surface);
   }
 
@@ -176,7 +183,7 @@
   .btn--subtle:hover {
     border-color: var(--accent);
     background: var(--accent-soft);
-    color: var(--accent-dark);
+    color: var(--ink);
   }
 
   .site-footer {

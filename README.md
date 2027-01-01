@@ -1,6 +1,6 @@
 # Portfolio
 
-[![Live site](https://img.shields.io/badge/live-view-8C6420?style=flat-square)](https://ahnafmohsieu.github.io/Portfolio/) [![License](https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey?style=flat-square)](LICENSE)
+[![Live site](https://img.shields.io/badge/live-view-38BDF8?style=flat-square)](https://ahnafmohsieu.github.io/Portfolio/) [![License](https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey?style=flat-square)](LICENSE)
 
 Single-page main portfolio plus `/cv/` and `/hub/` for Md. Mahin Ahmed — BBA in Finance & FinTech (United International University, Dhaka). Lists one shipped app (Ibadah Quest), static archives of three WordPress storefronts, five working manuscripts, and ten finance and business studies.
 
@@ -25,7 +25,7 @@ Live site: https://ahnafmohsieu.github.io/Portfolio/
 - `/cv/` — viewer switching between General and Banking CV PDFs (`cv/`)
 - `/hub/` — compact project directory (`hub/`)
 
-All three pages share the same Cream & Light Gold palette (`#FAF6EE`, `#FFFDF8`, `#111111`, `#6E4B10`, `#C9A24D`) and `Newsreader` / `Inter` / `IBM Plex Mono` typography.
+All three pages share the same Sky Light & Black-Text palette (`#F4F8FC`, `#FFFFFF`, `#111111`, `#38BDF8`) and `Newsreader` / `Inter` / `IBM Plex Mono` typography.
 
 ## Tests
 
