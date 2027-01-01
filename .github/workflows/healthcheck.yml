@@ -94,7 +94,6 @@ jobs:
           check_asset "https://ahnafmohsieu.github.io/Portfolio/assets/papers/paper-2-ai-banking.pdf" 100000
           check_asset "https://ahnafmohsieu.github.io/Portfolio/assets/papers/paper-3-blockchain-banking.pdf" 100000
           check_asset "https://ahnafmohsieu.github.io/Portfolio/assets/papers/paper-4-green-finance.pdf" 100000
-          check_asset "https://ahnafmohsieu.github.io/Portfolio/assets/papers/paper-5-prime-bank.pdf" 100000
           check_asset "https://ahnafmohsieu.github.io/Portfolio/assets/reports/report-2-square-pharma-dcf.xlsx" 15000
 
           tmp404=$(mktemp)

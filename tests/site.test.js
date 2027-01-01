@@ -25,7 +25,6 @@ const PAPER_SLUGS = [
   "paper-2-ai-banking",
   "paper-3-blockchain-banking",
   "paper-4-green-finance",
-  "paper-5-prime-bank",
 ];
 const REPORT_FILES = [
   "report-1-dse-event-study.pdf",
@@ -445,11 +444,11 @@ test("builds section references all 4 images with valid PNG/JPEG dimensions and 
   assert.deepStrictEqual([...referenced].sort(), [...IMAGES].sort());
 });
 
-test("research section links five manuscripts accurately with valid PDFs and page/size labels", () => {
+test("research section links four manuscripts accurately with valid PDFs and page/size labels", () => {
   const page = html();
   const doc = inspectHtml("index.html");
   const paperItems = doc.opens.filter((el) => el.tag === "li" && (getAttr(el, "class") || "").split(/\s+/).includes("paper"));
-  assert.strictEqual(paperItems.length, 5);
+  assert.strictEqual(paperItems.length, 4);
 
   for (const file of ["index.html", "hub/index.html", "README.md"]) {
     const text = read(file);
