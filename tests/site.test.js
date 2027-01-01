@@ -420,7 +420,7 @@ test("no inline event handlers, unsafe links, or dead 404 repo links", () => {
 test("builds section references all 4 images with valid PNG/JPEG dimensions and alt text", () => {
   const doc = inspectHtml("index.html");
   assert.match(doc.source, /id="builds"/);
-  for (const name of ["Ibadah Quest", "NoriBD", "Bangu Bhozon", "Cafe Neptune"]) {
+  for (const name of ["Ibadah Quest", "NORI", "Bangu Bhozon", "Cafe Neptune"]) {
     assert.ok(doc.source.includes(name), `index.html missing "${name}"`);
   }
 
