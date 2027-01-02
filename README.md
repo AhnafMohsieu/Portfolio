@@ -6,12 +6,6 @@ Single-page main portfolio plus `/cv/` and `/hub/` for Md. Mahin Ahmed — BBA i
 
 Live site: https://ahnafmohsieu.github.io/Portfolio/
 
-<p align="center">
-  <a href="https://ahnafmohsieu.github.io/Portfolio/">
-    <img src="docs/screenshots/desktop.png" alt="Portfolio desktop view" width="100%">
-  </a>
-</p>
-
 <details>
   <summary>Mobile view</summary>
   <p align="center">
