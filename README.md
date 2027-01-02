@@ -32,23 +32,6 @@
 
 ---
 
-## Live Preview
-
-<p align="center">
-  <a href="https://ahnafmohsieu.github.io/Portfolio/">
-    <img src="docs/screenshots/desktop.png" alt="Portfolio desktop layout featuring Ibadah Quest and the three WordPress storefronts" width="100%" />
-  </a>
-</p>
-
-<details>
-  <summary><strong>Mobile Preview</strong></summary>
-  <p align="center">
-    <img src="docs/screenshots/mobile.png" alt="Portfolio mobile view" width="320" />
-  </p>
-</details>
-
----
-
 ## Included Pages
 
 | Route | Live URL | Purpose |
